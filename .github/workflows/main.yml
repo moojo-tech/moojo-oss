@@ -1,0 +1,80 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push events but for all branches
+  push:
+    branches:
+      - '**' # This explicitly matches any branch, including those with slashes
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  ci-build:
+    runs-on: blacksmith-16vcpu-ubuntu-2404
+    timeout-minutes: 30
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Setup node.js environment
+        uses: actions/setup-node@v4
+        with:
+          always-auth: false
+          node-version: 20.17.0
+          check-latest: false
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Preliminaries
+        run: |
+          echo Running node --version
+          node --version
+          echo Running npm --version
+          npm --version
+          echo Running yarn --version
+          yarn --version
+
+      - name: Get yarn cache directory path
+        id: yarn-cache-dir-path
+        run: echo "dir=$(yarn cache dir)" >> $GITHUB_OUTPUT
+
+      # Based on:
+      #   - https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/caching-dependencies-to-speed-up-workflows
+      #   - https://www.perplexity.ai/search/how-should-i-use-actions-cache-kPWaAwk8QhiABKeF_j69WQ
+      - name: Restore yarn cache and node_modules
+        uses: actions/cache@v3
+        id: yarn-cache
+        with:
+          path: |
+            ${{ steps.yarn-cache-dir-path.outputs.dir }}
+            **/node_modules
+          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-yarn-
+
+      - name: Install
+        run: yarn install --frozen-lockfile --prefer-offline
+
+      # This step means business
+      - name: BUILD & TEST
+        run: |
+          echo Running build-raptor --version
+          yarn build-raptor --version
+          yarn test :: --config-file .build-raptor.ci.jsonc --labels build-ci --concurrency 15
+
+      - name: archive artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: antelope-${{ github.run_number }}
+          path: .build-raptor
+          include-hidden-files: true
