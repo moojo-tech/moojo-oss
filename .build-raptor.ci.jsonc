@@ -13,7 +13,7 @@
     //   Whether to enable custom test commands specified in package.json files via buildRaptor.testCommand. When false, the
     //   standard Jest runner will always be used regardless of package configuration. Defaults to true (custom test commands
     //   are enabled).
-    "enableCustomTestCommands": true,
+    "enableCustomTestCommands": false,
 
     // The compiler executable to use for uber builds. Defaults to 'tsc'. The executable must support the same CLI interface
     // as tsc (i.e., `<executable> --build <dirs...>`).
