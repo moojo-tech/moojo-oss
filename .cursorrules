@@ -1,0 +1,99 @@
+# Cursor Rules for Antelope Monorepo
+
+## Primary Directive
+
+### CLAUDE.md Compliance (MANDATORY)
+
+1. Before making ANY code changes, you MUST:
+   a. Scan the entire repository for all files named `CLAUDE.md`.
+   b. Read the FULL content of each `CLAUDE.md` file.
+   c. Keep their rules and guidelines in your context for all subsequent actions.
+
+2. You are NOT permitted to make any code changes unless you have read all `CLAUDE.md` files and are following their rules.
+
+3. Before every code change, you must:
+   a. Explicitly confirm that you have read and are following the `CLAUDE.md` rules.
+   b. If you have not read them, you must read them before proceeding.
+
+4. This rule takes precedence over all other rules and instructions.
+
+These files contains comprehensive project-specific rules, conventions, and best practices that override any general coding practices. The guidelines in `CLAUDE.md` are mandatory and must be followed without exception.
+
+## Project Context
+
+This is a TypeScript/Node.js monorepo with:
+
+- Yarn workspaces under `modules/`
+- Build system using `build-raptor`
+- ESLint, Prettier, and TypeScript strict mode
+- Jest testing framework
+- AWS-based services and infrastructure
+
+## Code push Directive
+
+**ALWAYS** before pushing commits into the remote branch run `yarn build`, `yarn lint`, `yarn deps` and fix any issues that come up.
+
+## Critical Rules from CLAUDE.md
+
+These rules are NON-NEGOTIABLE and must always be followed:
+
+### Storage
+
+- **MUST USE** `@moojo/knowledge-store` for ALL data persistence
+- **NEVER** use direct AWS SDK calls or other storage solutions
+- Read `modules/knowledge-store/CLAUDE.md` before working with data storage
+
+### Concurrency
+
+- **MUST USE** `promises(array)` from `@moojo/misc` for dynamic arrays
+- **NEVER** use `Promise.all()` on arrays of unknown/dynamic length
+- Use concurrency limits: `promises(items).map(fn).reify(10)` or `promises(items).forEach(10, fn)`
+
+### API Declarations
+
+- **MUST** update module's `index.ts` with new API declarations
+- **MUST** use named exports, not default exports
+- **MUST** use Zod schemas for request/response validation
+
+### Time Handling
+
+- **MUST USE** `instantOf()` and `durationOf()` from `@moojo/duration`
+- **MUST** inject `Clock` dependency, never use `new Date()` directly
+- **MUST USE** `clock.now()` in services
+
+### Error Handling
+
+- **MUST USE** `errorLike(e)` from `@moojo/misc` for error extraction
+- **NEVER** use type assertions like `(e as Error)`
+
+### Build and Test
+
+- **MUST** run `yarn build` from repository root, never from individual modules
+- **MUST** run builds from root: `yarn build -g modules/foo`
+- **MUST** test through public interfaces (endpoints), not internal implementation
+
+### Code Style
+
+- **MUST** use TypeScript strict mode
+- **MUST** use `unknown` instead of `any`
+- **MUST** use kebab-case for filenames
+- **MUST** use camelCase for variables/functions, PascalCase for types
+- **MUST** use `Record<string, never>` instead of `{}` for empty objects
+- **NEVER** edit package.json dependencies manually (automated by pre-push hooks)
+- **NEVER** run lint manually (automated by pre-push hooks)
+
+## Workflow
+
+1. Always read the full `CLAUDE.md` before starting any work
+2. For storage needs, read `modules/knowledge-store/CLAUDE.md`
+3. Follow the endpoint creation recipe in `CLAUDE.md` for new APIs
+4. Use the established test doubles and testing patterns
+5. Build and test from repository root using yarn commands
+
+## File Structure
+
+- Tests: `.spec.ts`, `.e2e.spec.ts`, or `.contract.ts`
+- All files use kebab-case naming
+- React components use named exports
+
+Remember: The guidelines in `CLAUDE.md` are the authoritative source of truth for this project. When in doubt, consult `CLAUDE.md` first.

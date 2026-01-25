@@ -1,0 +1,45 @@
+{
+  // Repo-protocol-specific configuration.
+  "repoProtocol": {
+    // Whether to let tsc to build multiple units of the monorepo. When set to false, build-raptor will build each unit
+    // separately.
+    // "uberBuild": true,
+
+    // Whether to cache the outputs of tsc (the "dist" directory). Default to true.
+    "cacheCompilationOutputs": true,
+
+    "install": "off",
+
+    //   Whether to enable custom test commands specified in package.json files via buildRaptor.testCommand. When false, the
+    //   standard Jest runner will always be used regardless of package configuration. Defaults to true (custom test commands
+    //   are enabled).
+    "enableCustomTestCommands": true,
+
+    // The compiler executable to use for uber builds. Defaults to 'tsc'. The executable must support the same CLI interface
+    // as tsc (i.e., `<executable> --build <dirs...>`).
+    "compilerExecutable": "tsgo",
+
+    // Additional environment variables to pass to the Jest test runner. Specified as key-value pairs. Note: These variables
+    // are not passed to custom test commands.
+    "additionalJestEnvVars": {
+      "NODE_OPTIONS": "--experimental-vm-modules"
+    }
+  },
+
+  // task names for which high-detail printing will be enabled. This allow the user to get detailed information about
+  // specific tasks. Example: ['foo:build', 'bar:test'].
+  "verbosePrintTasks": [],
+
+  // Selects one of two modes for determining when a task will run. A task will always run if one of the tasks listed in its
+  // TaskInfo.deps had to run. Additionally, a task will run if any of its inputs have changed (when this attribute is true)
+  // or if any of the tasks that generates its inputs had to run (when this attribute is false).
+  // "tightFingerprints": false,
+
+  // Name of the directory at which outputs of tasks will be placed (other than compilation outputs which are currently
+  // under dist). This directory is created in each module.
+  // "outDirName": ".out"
+
+  // Seed value for fingerprint computation. Changing this value invalidates all cached content by producing new
+  // fingerprints.
+  "fingerprintSeed": "23"
+}
