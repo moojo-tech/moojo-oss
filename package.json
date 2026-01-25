@@ -10,12 +10,12 @@
     "modules/*"
   ],
   "scripts": {
-    "build": "NODE_OPTIONS=--max-old-space-size=8192 build-raptor build --task-progress-output --concurrency 5",
+    "build": "build-raptor build --task-progress-output --concurrency 5",
     "lint": "eslint --max-warnings 0 'modules/*/{src,tests,public,contract-tests}/**/*.{ts,tsx,js,json,d.ts,html}'",
     "lint:fix": "yarn lint --fix",
     "maintain": "yarn lint --fix && yarn deps --fix && yarn sort-package-json",
     "sort-package-json": "sort-package-json 'modules/*/package.json' 'package.json'",
-    "test": "node --max-old-space-size=8192 build-raptor test --task-progress-output --concurrency 5"
+    "test": "build-raptor test --task-progress-output --concurrency 5"
   },
   "husky": {
     "hooks": {
