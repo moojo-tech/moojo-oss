@@ -2,9 +2,22 @@
   "name": "@moojo/misc-constructs",
   "version": "1.0.0",
   "private": false,
-  "description": "",
-  "keywords": [],
-  "repository": "github:moojo-tech/moojo-oss",
+  "description": "Compact TypeScript utilities that improve type-safety for error handling and exhaustiveness checking",
+  "keywords": [
+    "typescript",
+    "utilities",
+    "error-handling",
+    "exhaustiveness",
+    "type-safe",
+    "pattern-matching",
+    "discriminated-union"
+  ],
+  "homepage": "https://github.com/moojo-tech/moojo-oss/tree/main/modules/misc-constructs#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moojo-tech/moojo-oss.git",
+    "directory": "modules/misc-constructs"
+  },
   "license": "MIT",
   "author": "imaman",
   "type": "module",
