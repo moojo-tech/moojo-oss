@@ -1,6 +1,8 @@
 # moojo-oss
 
-Open source packages from [Moojo](https://moojo.com). These are tools we built for ourselves, used in production, and decided to share.
+Open source packages from [Moojo](https://moojo.id). These are tools we built for ourselves, used in production, and decided to share.
+
+Most packages here are general-purpose utilities—not tied to Moojo's domain. If you write TypeScript, they'll probably be useful to you too.
 
 ## Packages
 
