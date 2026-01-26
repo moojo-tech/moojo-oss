@@ -6,8 +6,8 @@ Most packages here are general-purpose utilities—not tied to Moojo's domain. I
 
 ## Packages
 
-| Package | Description |
-|---------|-------------|
+| Package                                             | Description                                                                   |
+| --------------------------------------------------- | ----------------------------------------------------------------------------- |
 | [@moojo/misc-constructs](./modules/misc-constructs) | TypeScript utilities for type-safe error handling and exhaustiveness checking |
 
 Each package has its own README with documentation and examples.
