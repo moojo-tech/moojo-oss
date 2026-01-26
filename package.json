@@ -4,7 +4,7 @@
   "private": true,
   "description": "Moojo's open source",
   "keywords": [],
-  "license": "ISC",
+  "license": "MIT",
   "author": "imaman",
   "workspaces": [
     "modules/*"
