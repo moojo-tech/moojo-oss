@@ -1,0 +1,31 @@
+{
+  "name": "@moojo/misc-fs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "keywords": [],
+  "license": "UNLICENSED",
+  "author": "",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsgo -b",
+    "test": "jest"
+  },
+  "jest": {
+    "preset": "../../jest.preset.js"
+  },
+  "dependencies": {
+    "@moojo/misc": "1.0.0",
+    "@moojo/misc-constructs": "1.0.0",
+    "@moojo/misc-crypto": "1.0.0",
+    "@moojo/node-platform": "1.0.0",
+    "tmp-promise": "^3.0.3"
+  },
+  "devDependencies": {
+    "type-fest": "^4.26.1"
+  },
+  "buildRaptor": {
+    "testCommand": "etc/testing-bee"
+  }
+}
