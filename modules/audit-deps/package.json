@@ -1,0 +1,49 @@
+{
+  "name": "@moojo/audit-deps",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Dependency auditing tool that detects and fixes dependency declaration violations in TypeScript monorepos",
+  "keywords": [
+    "typescript",
+    "monorepo",
+    "dependencies",
+    "audit",
+    "package.json",
+    "lint",
+    "esm",
+    "dependency-management"
+  ],
+  "homepage": "https://github.com/moojo-tech/moojo-oss/tree/main/modules/audit-deps#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moojo-tech/moojo-oss.git",
+    "directory": "modules/audit-deps"
+  },
+  "license": "MIT",
+  "author": "imaman",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "audit-deps": "dist/src/main.js"
+  },
+  "scripts": {
+    "build": "tsgo -b",
+    "test": "jest"
+  },
+  "jest": {
+    "preset": "../../jest.preset.js"
+  },
+  "dependencies": {
+    "@moojo/misc": "1.0.0",
+    "@moojo/misc-constructs": "1.0.0",
+    "@moojo/misc-module": "1.0.0",
+    "typescript": "^5.9.2",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@moojo/misc-fs": "1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
