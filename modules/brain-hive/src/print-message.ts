@@ -25,7 +25,11 @@ export function printMessage(
     const isSubAgent = message.parent_tool_use_id !== null
 
     // Extract text content from the message
-    const textBlocks = message.message.content.filter(block => block.type === 'text')
+    const textBlocks = message.message.content.filter(
+      (
+        block: (typeof message.message.content)[number],
+      ): block is Extract<(typeof message.message.content)[number], { type: 'text' }> => block.type === 'text',
+    )
     for (const block of textBlocks) {
       if (block.type === 'text' && block.text.trim()) {
         // Log agent output
@@ -47,7 +51,11 @@ export function printMessage(
     }
 
     // Check for tool use - track delegations and show write operations
-    const toolUseBlocks = message.message.content.filter(block => block.type === 'tool_use')
+    const toolUseBlocks = message.message.content.filter(
+      (
+        block: (typeof message.message.content)[number],
+      ): block is Extract<(typeof message.message.content)[number], { type: 'tool_use' }> => block.type === 'tool_use',
+    )
     for (const block of toolUseBlocks) {
       if (block.type === 'tool_use') {
         const input = block.input as Record<string, unknown>
@@ -294,8 +302,16 @@ function getAgentLabel(message: SDKMessage, agentTracker: AgentTracker): string 
 
 function summarizeMessage(message: SDKMessage): string {
   if (message.type === 'assistant') {
-    const textBlocks = message.message.content.filter(b => b.type === 'text')
-    const toolBlocks = message.message.content.filter(b => b.type === 'tool_use')
+    const textBlocks = message.message.content.filter(
+      (
+        b: (typeof message.message.content)[number],
+      ): b is Extract<(typeof message.message.content)[number], { type: 'text' }> => b.type === 'text',
+    )
+    const toolBlocks = message.message.content.filter(
+      (
+        b: (typeof message.message.content)[number],
+      ): b is Extract<(typeof message.message.content)[number], { type: 'tool_use' }> => b.type === 'tool_use',
+    )
     return `assistant: ${textBlocks.length} text blocks, ${toolBlocks.length} tool_use blocks`
   }
   if (message.type === 'user') {
