@@ -7,11 +7,15 @@ import { PublicKey } from './public-key.js'
 export class MiscCrypto {
   constructor(private readonly platform: Platform) {}
 
-  async computeHash(input: string | ArrayBufferView, hashAlgorithm: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256') {
-    const hashBuffer = await this.platform.subtle.digest(
-      hashAlgorithm,
-      typeof input === 'string' ? stringToBufferSource(this.platform, input) : input,
-    )
+  async computeHash(input: string | Uint8Array, hashAlgorithm: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256') {
+    let data: Uint8Array<ArrayBuffer>
+    if (typeof input === 'string') {
+      data = stringToBufferSource(this.platform, input)
+    } else {
+      data = new Uint8Array(input.byteLength)
+      data.set(input)
+    }
+    const hashBuffer = await this.platform.subtle.digest(hashAlgorithm, data)
     return arrayBufferToHex(hashBuffer)
   }
 

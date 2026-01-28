@@ -2,6 +2,7 @@ import type { Platform } from '@moojo/platform'
 import { z } from 'zod'
 
 import {
+  type NodeCryptoKey,
   arrayBufferToHex,
   bufferSourceToString,
   cipherToPlain,
@@ -16,20 +17,23 @@ import {
 } from './misc-crypto-internal.js'
 import { PublicKey, PublicKeyScheme } from './public-key.js'
 
+/** Zod schema for serialized private key. */
 const PrivateKeyScheme = z.object({
   bytesHex: z.string(),
   publicKey: PublicKeyScheme,
 })
 export type PrivateKeyScheme = z.infer<typeof PrivateKeyScheme>
 
+/** Represents an RSA private key for signing and decryption. */
 export class PrivateKey {
   private constructor(
     private readonly platform: Platform,
-    private readonly signingKey: CryptoKey,
-    private readonly decryptionKey: CryptoKey,
+    private readonly signingKey: NodeCryptoKey,
+    private readonly decryptionKey: NodeCryptoKey,
     readonly publicKey: PublicKey,
   ) {}
 
+  /** Generates a new RSA key pair. */
   static async create(platform: Platform) {
     const keyPair = await platform.subtle.generateKey(
       {
@@ -63,6 +67,7 @@ export class PrivateKey {
     return new PrivateKey(platform, signingKey, decryptionKey, publicKey)
   }
 
+  /** Imports signing and decryption keys from serialized hex data. */
   private static async keysFromSerialized(platform: Platform, bytesHex: string) {
     const keyData = hexToArrayBuffer(bytesHex)
     const signingKey = await platform.subtle.importKey(
@@ -97,7 +102,7 @@ export class PrivateKey {
     return PrivateKeyScheme.parse(unparsed)
   }
 
-  // Sign a message using the private key
+  /** Signs a message and returns the signature as a hex string. */
   async signMessage(message: string) {
     const signature = await this.platform.subtle.sign(
       { name: SIGNING_ALGORITHM_NAME },
@@ -107,6 +112,7 @@ export class PrivateKey {
     return arrayBufferToHex(signature)
   }
 
+  /** Decrypts a hex-encoded ciphertext and returns the plaintext. */
   async decrypt(cipertextAsHexString: string): Promise<string> {
     const ciphertextBuffer = hexToArrayBuffer(cipertextAsHexString)
     const plaintextBuffer = await cipherToPlain(this.platform, ciphertextBuffer, this.decryptionKey)

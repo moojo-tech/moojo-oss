@@ -27,6 +27,39 @@ npm install @moojo/audit-deps
 
 ## Usage
 
+### CLI
+
+The `audit-deps` command can be run directly from the command line:
+
+```bash
+# Scan the entire monorepo for violations
+npx audit-deps
+
+# Scan specific paths
+npx audit-deps --paths modules/foo modules/bar
+
+# Auto-fix detected violations
+npx audit-deps --fix
+
+# Output results in JSON format
+npx audit-deps --json
+```
+
+#### Options
+
+| Option                        | Description                                                | Default |
+| ----------------------------- | ---------------------------------------------------------- | ------- |
+| `--fix`                       | Auto-fix detected violations                               | `false` |
+| `--json`                      | Output results in JSON format                              | `false` |
+| `--paths <paths...>`          | Specific paths to scan (if omitted, scans entire monorepo) | `[]`    |
+| `--local-import-js-extension` | Require `.js` extension on local file imports              | `true`  |
+| `--help`, `-h`                | Show help                                                  | -       |
+
+#### Exit Codes
+
+- `0` - Success (no violations found, or all violations fixed)
+- `1` - Error (violations detected)
+
 ### Programmatic API
 
 ```typescript

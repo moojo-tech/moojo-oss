@@ -1,6 +1,9 @@
 import type { Platform } from '@moojo/platform'
+import type { webcrypto } from 'crypto'
 
-export function stringToBufferSource(platform: Platform, str: string): BufferSource {
+export type NodeCryptoKey = webcrypto.CryptoKey
+
+export function stringToBufferSource(platform: Platform, str: string): Uint8Array<ArrayBuffer> {
   return new Uint8Array(platform.textEncoder().encode(str))
 }
 
@@ -16,7 +19,7 @@ export const PUBLIC_EXPONENT = new Uint8Array([0x01, 0x00, 0x01]) // 65537
 export const PRIVATE_KEY_EXPORT_FORMAT = 'pkcs8'
 export const PUBLIC_KEY_EXPORT_FORMAT = 'spki'
 
-export async function serializeKey(platform: Platform, k: CryptoKey) {
+export async function serializeKey(platform: Platform, k: NodeCryptoKey) {
   const data = await platform.subtle.exportKey(
     k.type === 'private' ? PRIVATE_KEY_EXPORT_FORMAT : PUBLIC_KEY_EXPORT_FORMAT,
     k,
@@ -30,7 +33,7 @@ export function arrayBufferToHex(input: ArrayBuffer) {
     .join('')
 }
 
-export function hexToArrayBuffer(hex: string) {
+export function hexToArrayBuffer(hex: string): Uint8Array<ArrayBuffer> {
   const keyData = new Uint8Array(Math.ceil(hex.length / 2))
   for (let i = 0; i < keyData.length; ++i) {
     const curr = hex.substring(i * 2, i * 2 + 2)
@@ -41,10 +44,14 @@ export function hexToArrayBuffer(hex: string) {
     keyData[i] = parsed
   }
 
-  return keyData.buffer
+  return keyData
 }
 
-export async function plainToCipher(platform: Platform, plaintextBuffer: BufferSource, cryptoKey: CryptoKey) {
+export async function plainToCipher(
+  platform: Platform,
+  plaintextBuffer: Uint8Array<ArrayBuffer>,
+  cryptoKey: NodeCryptoKey,
+) {
   try {
     return await platform.subtle.encrypt({ name: DECRYPTION_ALGORITHM_NAME }, cryptoKey, plaintextBuffer)
   } catch (e) {
@@ -52,7 +59,11 @@ export async function plainToCipher(platform: Platform, plaintextBuffer: BufferS
   }
 }
 
-export async function cipherToPlain(platform: Platform, ciphertextBuffer: BufferSource, cryptoKey: CryptoKey) {
+export async function cipherToPlain(
+  platform: Platform,
+  ciphertextBuffer: Uint8Array<ArrayBuffer>,
+  cryptoKey: NodeCryptoKey,
+) {
   try {
     return await platform.subtle.decrypt({ name: DECRYPTION_ALGORITHM_NAME }, cryptoKey, ciphertextBuffer)
   } catch (e) {
