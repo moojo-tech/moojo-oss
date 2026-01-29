@@ -64,6 +64,7 @@ When architecting:
 - Evaluate build vs buy decisions objectively`,
       tools: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Bash', 'WebSearch'],
       model: 'sonnet',
+      contextFilePath: 'CLAUDE.md',
     },
     {
       name: 'full-stack-developer',
@@ -85,6 +86,7 @@ When implementing:
 - Write self-documenting code with clear naming`,
       tools: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Bash'],
       model: 'sonnet',
+      contextFilePath: 'CLAUDE.md',
     },
     {
       name: 'qa-engineer',
@@ -106,6 +108,7 @@ When testing:
 - Document reproduction steps clearly`,
       tools: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Bash'],
       model: 'haiku',
+      contextFilePath: 'CLAUDE.md',
     },
     {
       name: 'devops-engineer',
@@ -127,6 +130,7 @@ When working on infrastructure:
 - Plan for scaling and capacity`,
       tools: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Bash', 'WebSearch'],
       model: 'sonnet',
+      contextFilePath: 'CLAUDE.md',
     },
     {
       name: 'copywriter',
@@ -213,6 +217,7 @@ When analyzing data:
 - Document methodology and assumptions`,
       tools: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'Bash', 'WebSearch'],
       model: 'haiku',
+      contextFilePath: 'CLAUDE.md',
     },
     {
       name: 'technical-writer',
@@ -234,6 +239,7 @@ When writing documentation:
 - Test instructions by following them yourself`,
       tools: ['Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch', 'WebFetch'],
       model: 'haiku',
+      contextFilePath: 'CLAUDE.md',
     },
     {
       name: 'researcher',

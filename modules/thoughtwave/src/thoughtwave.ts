@@ -3,7 +3,7 @@ import { query } from '@anthropic-ai/claude-agent-sdk'
 import * as readline from 'readline'
 
 import { defaultTeam } from './default-team.js'
-import { createManagerOptions } from './manager-agent.js'
+import { createFounderCeoOptions } from './founder-ceo-agent.js'
 import { now } from './now.js'
 import { createPermissionHandler } from './permission-handler.js'
 import type { AgentTracker, ToolCallTracker } from './print-message.js'
@@ -33,14 +33,17 @@ function createLineReader(input = process.stdin, output = process.stdout) {
       }
 
       return new Promise(resolve => {
+        const onClose = () => {
+          resolve(undefined)
+        }
+
         rl.question(prompt, answer => {
+          rl.removeListener('close', onClose)
           resolve(answer)
         })
 
         // Handle Ctrl+D (EOF) during question
-        rl.once('close', () => {
-          resolve(undefined)
-        })
+        rl.once('close', onClose)
       })
     },
     close() {
@@ -87,23 +90,23 @@ export async function runThoughtwave(options: ThoughtwaveOptions): Promise<void>
     },
   })
 
-  // Create manager options
-  const managerOptions = createManagerOptions(teamConfig)
+  // Create founder/CEO options
+  const founderCeoOptions = createFounderCeoOptions(teamConfig)
 
   // Print-and-exit mode: process single prompt and exit
   if (printMode) {
     // Note: prompt is guaranteed to exist here (validated in CLI)
-    await runPrintMode(prompt!, managerOptions, logger, allowWrites)
+    await runPrintMode(prompt!, founderCeoOptions, logger, allowWrites)
     return
   }
 
   // Interactive mode (with optional initial prompt for first turn)
-  await runInteractiveMode(managerOptions, logger, allowWrites, prompt)
+  await runInteractiveMode(founderCeoOptions, logger, allowWrites, prompt)
 }
 
 async function runPrintMode(
   prompt: string,
-  managerOptions: ReturnType<typeof createManagerOptions>,
+  founderCeoOptions: ReturnType<typeof createFounderCeoOptions>,
   logger: SessionLogger,
   allowWrites: boolean,
 ): Promise<void> {
@@ -124,7 +127,7 @@ async function runPrintMode(
     const response = query({
       prompt,
       options: {
-        ...managerOptions,
+        ...founderCeoOptions,
         canUseTool,
       },
     })
@@ -153,13 +156,13 @@ async function runPrintMode(
 }
 
 async function runInteractiveMode(
-  managerOptions: ReturnType<typeof createManagerOptions>,
+  founderCeoOptions: ReturnType<typeof createFounderCeoOptions>,
   logger: SessionLogger,
   allowWrites: boolean,
   initialPrompt?: string,
 ): Promise<void> {
   console.log('\n=== Thoughtwave ===')
-  console.log('A manager agent will orchestrate your tasks across specialized team members.')
+  console.log('A founder/CEO agent will orchestrate your tasks across specialized team members.')
   if (allowWrites) {
     console.log('Mode: WRITE ENABLED - agents can modify files and run commands')
   } else {
@@ -212,7 +215,7 @@ async function runInteractiveMode(
     })
 
     try {
-      // Query the manager agent
+      // Query the founder/CEO agent
       console.log('\n[Processing...]')
 
       // Track tool_use_id -> agent name mappings for this query
@@ -223,7 +226,7 @@ async function runInteractiveMode(
       const response = query({
         prompt: userInput,
         options: {
-          ...managerOptions,
+          ...founderCeoOptions,
           resume: sessionId, // Resume from previous session if available
           canUseTool,
         },

@@ -7,6 +7,7 @@ export const TeamMember = z.object({
   systemPrompt: z.string(),
   tools: z.array(z.string()).optional(),
   model: z.enum(['sonnet', 'opus', 'haiku', 'inherit']).optional(),
+  contextFilePath: z.string().optional(),
 })
 export type TeamMember = z.infer<typeof TeamMember>
 

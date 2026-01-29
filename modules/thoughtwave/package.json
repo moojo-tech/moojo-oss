@@ -1,8 +1,8 @@
 {
-  "name": "@moojo/brain-hive",
+  "name": "@moojo/thoughtwave",
   "version": "1.0.0",
   "private": false,
-  "description": "AI agent orchestration framework using Claude Agent SDK - coordinate multiple specialized agents via a manager",
+  "description": "AI agent orchestration framework using Claude Agent SDK - coordinate multiple specialized agents via a founder/CEO",
   "keywords": [
     "ai",
     "agent",
@@ -13,11 +13,11 @@
     "llm",
     "cli"
   ],
-  "homepage": "https://github.com/moojo-tech/moojo-oss/tree/main/modules/brain-hive#readme",
+  "homepage": "https://github.com/moojo-tech/moojo-oss/tree/main/modules/thoughtwave#readme",
   "repository": {
     "type": "git",
     "url": "https://github.com/moojo-tech/moojo-oss.git",
-    "directory": "modules/brain-hive"
+    "directory": "modules/thoughtwave"
   },
   "license": "MIT",
   "author": "imaman",
@@ -35,7 +35,7 @@
     "preset": "../../jest.preset.js"
   },
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "0.2.20",
+    "@anthropic-ai/claude-agent-sdk": "^0.2.20",
     "yargs": "^17.7.2",
     "zod": "^4.0.0"
   },

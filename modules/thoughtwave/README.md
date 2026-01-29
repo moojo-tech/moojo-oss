@@ -4,7 +4,7 @@
 [![CI](https://github.com/moojo-tech/moojo-oss/actions/workflows/main.yml/badge.svg)](https://github.com/moojo-tech/moojo-oss/actions/workflows/main.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-AI agent orchestration framework using the Claude Agent SDK. Coordinate multiple specialized agents through a manager that delegates tasks to the right specialists.
+AI agent orchestration framework using the Claude Agent SDK. Coordinate multiple specialized agents through a founder/CEO that delegates tasks to the right specialists.
 
 ## Installation
 
@@ -19,10 +19,10 @@ Instead of working with a single AI assistant, Thoughtwave gives you a **coordin
 ### How It Works
 
 1. **User submits a request** via CLI (e.g., "Review the auth module and fix any issues")
-2. **Manager agent** analyzes the request and breaks it into tasks
-3. **Manager delegates** to appropriate specialists
+2. **Founder/CEO agent** analyzes the request and breaks it into tasks
+3. **Founder/CEO delegates** to appropriate specialists
 4. **Specialists execute** their assigned tasks independently
-5. **Manager synthesizes** results and reports back to user
+5. **Founder/CEO synthesizes** results and reports back to user
 
 ## Usage
 
@@ -74,7 +74,7 @@ Teams are defined in a JSON file with the following structure:
 | Property       | Description                                                                               |
 | -------------- | ----------------------------------------------------------------------------------------- |
 | `name`         | Identifier used for delegation                                                            |
-| `description`  | What the agent specializes in (shown to the manager)                                      |
+| `description`  | What the agent specializes in (shown to the founder/CEO)                                  |
 | `systemPrompt` | Instructions for the agent's behavior                                                     |
 | `tools`        | Available tools: `Read`, `Write`, `Edit`, `Bash`, `Glob`, `Grep`, `WebSearch`, `WebFetch` |
 | `model`        | Claude model: `haiku` (fast/cheap), `sonnet` (balanced), `opus` (powerful), or `inherit`  |
@@ -132,7 +132,7 @@ Teams are defined in a JSON file with the following structure:
 ## Programmatic Usage
 
 ```typescript
-import { runThoughtwaveç } from 'thoughtwave'
+import { runThoughtwave } from 'thoughtwave'
 
 await thoughtwave({
   configPath: './my-team.json',
