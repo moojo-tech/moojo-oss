@@ -4,7 +4,7 @@
 [![CI](https://github.com/moojo-tech/moojo-oss/actions/workflows/main.yml/badge.svg)](https://github.com/moojo-tech/moojo-oss/actions/workflows/main.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-AI agent orchestration framework using the Claude Agent SDK. Coordinate multiple specialized agents through a founder/CEO that delegates tasks to the right specialists.
+AI agent orchestration framework using the Claude Agent SDK. You are the CEO - your Chief of Staff coordinates specialized agents to execute your vision and get things done.
 
 ## Installation
 
@@ -18,11 +18,11 @@ Instead of working with a single AI assistant, Thoughtwave gives you a **coordin
 
 ### How It Works
 
-1. **User submits a request** via CLI (e.g., "Review the auth module and fix any issues")
-2. **Founder/CEO agent** analyzes the request and breaks it into tasks
-3. **Founder/CEO delegates** to appropriate specialists
+1. **You (the CEO) set direction** via CLI (e.g., "Review the auth module and fix any issues")
+2. **Chief of Staff** analyzes your request and breaks it into tasks
+3. **Chief of Staff directs** appropriate specialists to execute
 4. **Specialists execute** their assigned tasks independently
-5. **Founder/CEO synthesizes** results and reports back to user
+5. **Chief of Staff synthesizes** results and reports back to you
 
 ## Usage
 
@@ -74,7 +74,7 @@ Teams are defined in a JSON file with the following structure:
 | Property       | Description                                                                               |
 | -------------- | ----------------------------------------------------------------------------------------- |
 | `name`         | Identifier used for delegation                                                            |
-| `description`  | What the agent specializes in (shown to the founder/CEO)                                  |
+| `description`  | What the agent specializes in (shown to the Chief of Staff)                               |
 | `systemPrompt` | Instructions for the agent's behavior                                                     |
 | `tools`        | Available tools: `Read`, `Write`, `Edit`, `Bash`, `Glob`, `Grep`, `WebSearch`, `WebFetch` |
 | `model`        | Claude model: `haiku` (fast/cheap), `sonnet` (balanced), `opus` (powerful), or `inherit`  |

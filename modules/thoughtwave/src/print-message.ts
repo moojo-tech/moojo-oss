@@ -289,7 +289,7 @@ function getAgentLabel(message: SDKMessage, agentTracker: AgentTracker): string 
     }
     return 'SubAgent'
   }
-  return 'FounderCeo'
+  return 'ChiefOfStaff'
 }
 
 function summarizeMessage(message: SDKMessage): string {

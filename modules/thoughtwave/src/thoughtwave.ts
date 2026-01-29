@@ -2,9 +2,9 @@
 import { query } from '@anthropic-ai/claude-agent-sdk'
 import * as readline from 'readline'
 
+import { createChiefOfStaffOptions } from './chief-of-staff-agent.js'
 import { defaultTeam } from './default-team.js'
-import { createFounderCeoOptions } from './founder-ceo-agent.js'
-import { now } from './now.js'
+import { inputTimestamp, now, startTimestamp } from './now.js'
 import { createPermissionHandler } from './permission-handler.js'
 import type { AgentTracker, ToolCallTracker } from './print-message.js'
 import { printMessage } from './print-message.js'
@@ -90,23 +90,23 @@ export async function runThoughtwave(options: ThoughtwaveOptions): Promise<void>
     },
   })
 
-  // Create founder/CEO options
-  const founderCeoOptions = createFounderCeoOptions(teamConfig)
+  // Create Chief of Staff options
+  const chiefOfStaffOptions = createChiefOfStaffOptions(teamConfig)
 
   // Print-and-exit mode: process single prompt and exit
   if (printMode) {
     // Note: prompt is guaranteed to exist here (validated in CLI)
-    await runPrintMode(prompt!, founderCeoOptions, logger, allowWrites)
+    await runPrintMode(prompt!, chiefOfStaffOptions, logger, allowWrites)
     return
   }
 
   // Interactive mode (with optional initial prompt for first turn)
-  await runInteractiveMode(founderCeoOptions, logger, allowWrites, prompt)
+  await runInteractiveMode(chiefOfStaffOptions, logger, allowWrites, prompt)
 }
 
 async function runPrintMode(
   prompt: string,
-  founderCeoOptions: ReturnType<typeof createFounderCeoOptions>,
+  chiefOfStaffOptions: ReturnType<typeof createChiefOfStaffOptions>,
   logger: SessionLogger,
   allowWrites: boolean,
 ): Promise<void> {
@@ -127,7 +127,7 @@ async function runPrintMode(
     const response = query({
       prompt,
       options: {
-        ...founderCeoOptions,
+        ...chiefOfStaffOptions,
         canUseTool,
       },
     })
@@ -156,13 +156,14 @@ async function runPrintMode(
 }
 
 async function runInteractiveMode(
-  founderCeoOptions: ReturnType<typeof createFounderCeoOptions>,
+  chiefOfStaffOptions: ReturnType<typeof createChiefOfStaffOptions>,
   logger: SessionLogger,
   allowWrites: boolean,
   initialPrompt?: string,
 ): Promise<void> {
   console.log('\n=== Thoughtwave ===')
-  console.log('A founder/CEO agent will orchestrate your tasks across specialized team members.')
+  console.log(`Started: ${startTimestamp()}`)
+  console.log('Your Chief of Staff will orchestrate your tasks across specialized team members.')
   if (allowWrites) {
     console.log('Mode: WRITE ENABLED - agents can modify files and run commands')
   } else {
@@ -185,9 +186,9 @@ async function runInteractiveMode(
     // Use initial prompt for first turn if provided
     if (isFirstTurn && initialPrompt) {
       userInput = initialPrompt
-      console.log(`You: ${initialPrompt}`)
+      console.log(`[${inputTimestamp()}] You: ${initialPrompt}`)
     } else {
-      userInput = await reader.question('You: ')
+      userInput = await reader.question(`[${inputTimestamp()}] You: `)
     }
     isFirstTurn = false
 
@@ -215,7 +216,7 @@ async function runInteractiveMode(
     })
 
     try {
-      // Query the founder/CEO agent
+      // Query the Chief of Staff agent
       console.log('\n[Processing...]')
 
       // Track tool_use_id -> agent name mappings for this query
@@ -226,7 +227,7 @@ async function runInteractiveMode(
       const response = query({
         prompt: userInput,
         options: {
-          ...founderCeoOptions,
+          ...chiefOfStaffOptions,
           resume: sessionId, // Resume from previous session if available
           canUseTool,
         },
