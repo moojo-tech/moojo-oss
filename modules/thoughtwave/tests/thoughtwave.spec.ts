@@ -4,11 +4,11 @@ import path from 'path'
 
 import {
   buildMemberPrompt,
-  createFounderCeoSystemPrompt,
+  createChiefOfStaffSystemPrompt,
   formatTeamMembersForPrompt,
   teamMemberGuardrails,
   teamMembersToAgents,
-} from '../src/founder-ceo-agent.js'
+} from '../src/chief-of-staff-agent.js'
 import { type TeamMember, loadTeamConfig, TeamConfig } from '../src/team-config.js'
 
 describe('team-config', () => {
@@ -247,8 +247,8 @@ describe('team-config', () => {
   })
 })
 
-describe('founder-ceo-agent', () => {
-  describe('createFounderCeoSystemPrompt', () => {
+describe('chief-of-staff-agent', () => {
+  describe('createChiefOfStaffSystemPrompt', () => {
     test('creates system prompt with team members', () => {
       const config = {
         members: [
@@ -262,17 +262,17 @@ describe('founder-ceo-agent', () => {
         ],
       }
 
-      const prompt = createFounderCeoSystemPrompt(config)
+      const prompt = createChiefOfStaffSystemPrompt(config)
 
-      expect(prompt).toContain('founder/CEO')
+      expect(prompt).toContain('Chief of Staff')
       expect(prompt).toContain('**test-agent**')
       expect(prompt).toContain('A test agent')
       expect(prompt).toContain('UNDERSTAND')
       expect(prompt).toContain('CLARIFY')
       expect(prompt).toContain('PLAN')
-      expect(prompt).toContain('DELEGATE')
-      expect(prompt).toContain('SYNTHESIZE')
-      expect(prompt).toContain('ITERATE')
+      expect(prompt).toContain('DIRECT')
+      expect(prompt).toContain('REVIEW')
+      expect(prompt).toContain('DRIVE')
     })
   })
 })

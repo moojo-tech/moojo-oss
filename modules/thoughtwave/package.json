@@ -2,7 +2,7 @@
   "name": "@moojo/thoughtwave",
   "version": "1.0.0",
   "private": false,
-  "description": "AI agent orchestration framework using Claude Agent SDK - coordinate multiple specialized agents via a founder/CEO",
+  "description": "AI agent orchestration framework using Claude Agent SDK - your Chief of Staff coordinates specialized agents to execute your vision",
   "keywords": [
     "ai",
     "agent",

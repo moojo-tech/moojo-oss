@@ -2,7 +2,6 @@
 import type { CanUseTool, PermissionResult } from '@anthropic-ai/claude-agent-sdk'
 
 import { now } from './now.js'
-import type { SessionLogger } from './session-logger.js'
 
 // Tools that are safe to auto-allow (read-only operations)
 const readOnlyTools = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Task', 'TodoWrite', 'AskUserQuestion']
@@ -10,6 +9,12 @@ const readOnlyTools = ['Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch', 'Task', 
 export interface LineReader {
   question(prompt: string): Promise<string | undefined>
   close(): void
+}
+
+// Interface for the logger used by permission handler (subset of SessionLogger)
+// Uses unknown to be compatible with SessionLogger's discriminated union LogEntry type
+export interface PermissionLogger {
+  log(entry: unknown): void
 }
 
 // Tools that modify state
@@ -24,7 +29,7 @@ const writeTools = ['Edit', 'Write', 'Bash', 'NotebookEdit', 'KillShell']
  */
 export function createPermissionHandler(
   reader: LineReader | undefined,
-  logger: SessionLogger,
+  logger: PermissionLogger,
   allowWrites: boolean,
 ): CanUseTool {
   // Track permissions granted during this session
@@ -93,41 +98,52 @@ export function createPermissionHandler(
     if (options.decisionReason) {
       console.log(`   Reason: ${options.decisionReason}`)
     }
-    const response = await reader.question('   Allow? [y]es / [n]o / [a]lways for this tool: ')
 
-    if (response === undefined) {
-      // EOF or closed
-      return { behavior: 'deny', message: 'Permission denied: input closed', toolUseID }
-    }
+    // Loop until we get a valid answer (y, n, or a)
+    while (true) {
+      const response = await reader.question('   Allow? [y]es / [n]o / [a]lways for this tool: ')
 
-    const answer = response.toLowerCase().trim()
+      if (response === undefined) {
+        // EOF or closed
+        return { behavior: 'deny', message: 'Permission denied: input closed', toolUseID }
+      }
 
-    if (answer === 'y' || answer === 'yes') {
-      grantedPermissions.add(permissionKey)
-      logger.log({
-        type: 'permission_granted',
-        timestamp: now(),
-        tool: toolName,
-        scope: 'once',
-      })
-      return allowResult()
-    } else if (answer === 'a' || answer === 'always') {
-      grantedPermissions.add(`${toolName}:*`)
-      logger.log({
-        type: 'permission_granted',
-        timestamp: now(),
-        tool: toolName,
-        scope: 'always',
-      })
-      return allowResult()
-    } else {
-      logger.log({
-        type: 'permission_denied',
-        timestamp: now(),
-        tool: toolName,
-        reason: 'user_denied',
-      })
-      return { behavior: 'deny', message: `Permission denied by user for ${description}`, toolUseID }
+      // Normalize response: lowercase and trimmed
+      const answer = response.trim().toLowerCase()
+      const firstLetter = answer.charAt(0)
+
+      if (firstLetter === 'y') {
+        grantedPermissions.add(permissionKey)
+        logger.log({
+          type: 'permission_granted',
+          timestamp: now(),
+          tool: toolName,
+          scope: 'once',
+        })
+        return allowResult()
+      } else if (answer === 'a' || answer === 'always') {
+        // Require exact match for "always" to prevent accidental grants
+        // (e.g., "abort" or "actually no" should not grant permanent permissions)
+        grantedPermissions.add(`${toolName}:*`)
+        logger.log({
+          type: 'permission_granted',
+          timestamp: now(),
+          tool: toolName,
+          scope: 'always',
+        })
+        return allowResult()
+      } else if (firstLetter === 'n') {
+        logger.log({
+          type: 'permission_denied',
+          timestamp: now(),
+          tool: toolName,
+          reason: 'user_denied',
+        })
+        return { behavior: 'deny', message: `Permission denied by user for ${description}`, toolUseID }
+      } else {
+        // Invalid input - ask again
+        console.log('   Please enter y (yes), n (no), or a (always).')
+      }
     }
   }
 }
